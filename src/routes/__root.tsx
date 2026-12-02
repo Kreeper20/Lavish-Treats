@@ -83,7 +83,6 @@ function RootComponent() {
         <AlertProvider>
           <RootDocument>
                         <PromoBar />
-
             <Navbar />
             <Outlet />
             <Footer />

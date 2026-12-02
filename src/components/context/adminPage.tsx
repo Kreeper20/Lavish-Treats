@@ -65,7 +65,10 @@ export const Orders = () => {
 
     useEffect(() => {
         const fetchOrders = async () => {
-            const { data, error } = await supabase.from("orders").select()
+            const { data, error } = await supabase
+                .from("orders")
+                .select()
+                .order("created_at", { ascending: false })
             if (error) {
                 setFetchError("Could not fetch the orders")
                 setOrders(null)
@@ -130,17 +133,14 @@ export const Orders = () => {
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-200 bg-white max-md:block max-md:space-y-4 max-md:divide-y-0 max-md:bg-transparent">
-                        {orders
-                            ?.slice()
-                            .sort((a, b) => Number(b.id) - Number(a.id))
-                            .map((order) => (
+                        {orders?.map((order) => (
                                 <tr
                                     key={order.id}
                                     onClick={() => setSelectedId(order.id)}
                                     className="cursor-pointer transition-colors duration-300 hover:bg-gray-50 max-md:block max-md:rounded-2xl max-md:border max-md:border-gray-200 max-md:bg-white max-md:p-4 max-md:shadow-sm"
                                 >
                                     <td data-label="Order" className={`${cell} font-medium`}>
-                                        #{order.id}
+                                        LT-{String(order.id).slice(0, 5)}
                                     </td>
 
                                     <td data-label="Customer" className={cell}>
@@ -235,7 +235,7 @@ export const OrderDrawer = ({ order, onClose, onStatusChange, styles }: {
                         <div className="flex items-start justify-between border-b border-line pb-4 mb-4">
                             <div className="me-auto">
                                 <h1 className="text-2xl font-serif font-semibold text-purple-deep">
-                                    LT-{String(view.id).padStart(4, "0")}
+                                    LT-{String(view.id).slice(0, 5)}
                                 </h1>
                                 <h2 className="text-sm font-semibold text-text-muted">
                                     Order placed on <span className="ml-1 font-normal">{new Date(view.created_at).toLocaleString()}</span>

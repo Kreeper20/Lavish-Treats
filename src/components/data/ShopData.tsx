@@ -1,5 +1,5 @@
-import { TwelveCupcake, SixCupCake, BentaCuppCake, CakeLoaf, CakeParfait, Drink, Meatpie, MiniCakeLoaf, MiniTreatBox, TreatBoxes, TreatBoxesTwo, CustomMadeCake, puffPuff, smallChops, springRolls, classicCake, christmasHamper, festiveBox, christmasCake, christmasCupcakes } from '../utils/imports'
-import { p, list, minOrder, containing, lavishClassicDescription, lavishCustomCakeDescription, lavishZoboDescription } from "./productDescriptions";
+import { TwelveCupcake, SixCupCake, BentaCuppCake, CakeLoaf, CakeParfait, Drink, Meatpie, MiniCakeLoaf, MiniTreatBox, TreatBoxes, TreatBoxesTwo, CustomMadeCake, puffPuff, smallChops, springRolls,  christmasHamper, festiveBox, christmasCake, christmasCupcakes } from '../utils/imports'
+import { p, list, minOrder, containing,  lavishCustomCakeDescription, lavishZoboDescription } from "./productDescriptions";
 
 export const ShopData = [
     {
@@ -164,16 +164,7 @@ export const ShopData = [
         category: "Pastries & Small Chops",
         quantity: 6,
     },
-    {
-        id: 17,
-        name: "The Lavish Classic – 6-Inch Celebration Cake",
-        size: ["White", "Peach"],
-        description: lavishClassicDescription,
-        image: classicCake,
-        price: [50, 50],
-        category: "Celebration Cakes",
-        quantity: 1,
-    },
+  
 
     // Christmas Menu
     {
